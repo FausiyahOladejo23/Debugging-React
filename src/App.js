@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Counter from "./Counter";
+import UserProfile from "./UserProfile";
 
 function App() {
+  const [count, setCount] = useState(5);
+
+  const resetCounter = () => {
+    setCount(0);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles.container}>
+      <h1>React Developer Tools Debugging</h1>
+
+      <UserProfile
+        name="Dami"
+        role="Computer Engineering Student"
+      />
+
+      <Counter
+        count={count}
+        setCount={setCount}
+      />
+
+      <button onClick={resetCounter}>
+        Reset Counter
+      </button>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    minHeight: "100vh",
+    padding: "40px",
+    fontFamily: "Arial",
+    backgroundColor: "#f5f5f5",
+  },
+};
 
 export default App;
